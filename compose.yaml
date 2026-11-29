@@ -1,0 +1,32 @@
+name: system
+
+services:
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/kalachi
+      DB_PASSWORD: ${DB_PASSWORD:-kalachi-dev}
+      BARISTA_PASSWORD:
+      ADMIN_PASSWORD:
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kalachi
+      POSTGRES_USER: kalachi
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-kalachi-dev}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - kalachi-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kalachi -d kalachi"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  kalachi-postgres:

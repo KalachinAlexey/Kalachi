@@ -1,0 +1,72 @@
+.brand-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #523725;
+}
+
+.brand-mark--client {
+  width: 40px;
+  height: 40px;
+  background: url('/assets/logo-client-background.svg') center no-repeat;
+}
+
+.brand-mark__logo {
+  position: relative;
+  overflow: hidden;
+  width: 26px;
+  height: 26px;
+}
+
+.brand-mark--client .brand-mark__logo {
+  width: 20px;
+  height: 20px;
+}
+
+.brand-mark__logo > img {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  translate: -50% -50%;
+}
+
+/* Each SVG retains its native dimensions. These positions are the layer centers from Figma. */
+.brand-mark__logo > img:nth-child(1) {
+  left: 50.925%;
+  top: 18.87%;
+}
+
+.brand-mark__logo > img:nth-child(2) {
+  left: 77.425%;
+  top: 35.24%;
+  rotate: 60deg;
+}
+
+.brand-mark__logo > img:nth-child(3) {
+  left: 76.495%;
+  top: 66.365%;
+  rotate: 120deg;
+}
+
+.brand-mark__logo > img:nth-child(4) {
+  left: 49.075%;
+  top: 81.13%;
+  rotate: 180deg;
+}
+
+.brand-mark__logo > img:nth-child(5) {
+  left: 22.575%;
+  top: 64.76%;
+  rotate: -120deg;
+}
+
+.brand-mark__logo > img:nth-child(6) {
+  left: 23.505%;
+  top: 33.635%;
+  rotate: -60deg;
+}
